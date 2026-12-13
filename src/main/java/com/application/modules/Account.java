@@ -103,6 +103,22 @@ public class Account extends Login { //extends =  makes relation -> Inheritance
 		sa.assertEquals(totalincome, 2000);
 		sa.assertEquals(totalexpenses, 330);
 		sa.assertAll();
-		driver.quit();
+		//driver.quit();
+	}
+
+	public void getAccountMonthlyStatements() {
+
+		List<WebElement> monthlyStatement = driver.findElements(By.xpath("//*[@id='Monthly_Statements']/li"));
+
+		System.out.println("Monthly Statement count = " + monthlyStatement.size());
+
+		for (int i = 0; i < monthlyStatement.size(); i++) {
+
+			String eachlineText = monthlyStatement.get(i).getText();
+			System.out.println("Monthly Statement = " + eachlineText);
+		}
+		SoftAssert sa = new SoftAssert();
+		sa.assertEquals(monthlyStatement.size(), 3);
+		sa.assertAll();
 	}
 }

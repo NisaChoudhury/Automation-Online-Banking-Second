@@ -10,6 +10,7 @@ public class TestRun {
 		Account ac = new Account();
 		ac.getAccount(); //login + go inside account
 		//ac.accountTable();
-		ac.getAccountDetailsStatements();
+		//ac.getAccountDetailsStatements();
+		ac.getAccountMonthlyStatements();
 	}
 }
