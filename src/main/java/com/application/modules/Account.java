@@ -2,6 +2,7 @@ package com.application.modules;
 
 import java.util.List;
 
+import org.apache.poi.ddf.EscherColorRef.SysIndexSource;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -58,5 +59,50 @@ public class Account extends Login { //extends =  makes relation -> Inheritance
 		}
 		SoftAssert sa = new SoftAssert();
 		sa.assertEquals(false, false);
+	}
+	public void getAccountDetailsStatements() {
+		List<WebElement> detailStatement = driver.findElements(By.xpath("//*[@id='Details_Statements']/li"));
+		
+		System.out.println("rows/line count = " + detailStatement.size());
+		
+		int totalincome = 0;
+		int totalexpenses = 0;
+		for (int i = 0; i < detailStatement.size(); i++) {
+			//System.out.println("Each row/line = " + detailStatement.get(i).getText());
+			//System.out.println("Value = " + detailStatement.get(i).getText().split("=")[1]);
+			String eachlineText = detailStatement.get(i).getText();
+			String onlyValue = eachlineText.split("=")[1];
+			
+			if (onlyValue.contains("-")) {
+				System.out.println("Expenses = " + onlyValue.replaceAll("\\W", ""));
+				totalexpenses = totalexpenses + Integer.parseInt(onlyValue.replaceAll("\\W", ""));
+			}
+			else {
+				System.out.println("Income = " + onlyValue.replaceAll("\\W", ""));
+				totalincome = totalincome + Integer.parseInt(onlyValue.replaceAll("\\W", ""));
+			}
+			/*
+			if (detailStatement.get(i).getText().split("=")[1].contains("-")) {
+				//System.out.println("Expenses = " + detailStatement.get(i).getText().split("=")[1]);
+				//expenses = expenses + detailStatement.get(i).getText().split("=")[1].replace("$-", "");
+				String eachExpenses = detailStatement.get(i).getText().split("=")[1].replace("$-", "");
+				expenses = expenses + Integer.parseInt(eachExpenses); //String ==> int 
+			}
+			else {
+				//System.out.println("Income = " + detailStatement.get(i).getText().split("=")[1]);
+				//income = income + detailStatement.get(i).getText().split("=")[1].replace("$", "");
+				String eachIncome = detailStatement.get(i).getText().split("=")[1].replace("$", "");
+				income = income + Integer.parseInt(eachIncome);//String ==> int 
+			}
+			*/
+		}
+		System.out.println("Total Income = " + totalincome);
+		System.out.println("Total Expenses = " + totalexpenses);
+		
+		SoftAssert sa = new SoftAssert();
+		sa.assertEquals(totalincome, 2000);
+		sa.assertEquals(totalexpenses, 330);
+		sa.assertAll();
+		driver.quit();
 	}
 }
