@@ -111,14 +111,23 @@ public class Account extends Login { //extends =  makes relation -> Inheritance
 		List<WebElement> monthlyStatement = driver.findElements(By.xpath("//*[@id='Monthly_Statements']/li"));
 
 		System.out.println("Monthly Statement count = " + monthlyStatement.size());
-
-		for (int i = 0; i < monthlyStatement.size(); i++) {
-
-			String eachlineText = monthlyStatement.get(i).getText();
-			System.out.println("Monthly Statement = " + eachlineText);
+		
+		int total = 0;
+		
+		for(int i = 0; i < monthlyStatement.size(); i++) {
+			
+			String line = monthlyStatement.get(i).getText();
+			String Value =line.split("=")[1]; 
+			
+			total = total + Integer.parseInt(Value.replaceAll("\\W", ""));
+			
+			System.out.println(line);
 		}
-		SoftAssert sa = new SoftAssert();
-		sa.assertEquals(monthlyStatement.size(), 3);
-		sa.assertAll();
+		
+		System.out.println("Total = " + total);
+		
+		SoftAssert validation = new SoftAssert();
+		validation.assertEquals(total, 4500);
+		validation.assertAll();
 	}
 }
