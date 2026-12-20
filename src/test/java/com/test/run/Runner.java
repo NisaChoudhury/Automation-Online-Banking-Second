@@ -10,7 +10,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
 plugin = { "json:target/cucumber.json" }, // for report
-features = { "./src/main/resources/LoginScenarioOutline.feature"}, //
+features = { "./src/main/resources/Account.feature"}, //
 glue = { "com.cucumber.stepdef" }, 
 //tags = "@Smoke and Positive", 
 dryRun = false, // true only when no step def
